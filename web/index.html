@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Free DNA health analysis. Upload your raw DNA file from 23andMe, AncestryDNA, MyHeritage and get instant health insights. 100% private - runs in your browser.">
+  <meta name="keywords" content="DNA health analysis, raw DNA upload, genetic health report, SNP analysis, MTHFR, pharmacogenomics, 23andMe raw data, AncestryDNA health, free genetic testing">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAFCFF">
+
+  <!-- Open Graph for social sharing -->
+  <meta property="og:title" content="Raw DNA Health Analyses — Free DNA Health Analysis">
+  <meta property="og:description" content="Upload your raw DNA file. Get instant health insights. 100% private.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rawdnahealthanalyses.com">
+
+  <title>Raw DNA Health Analyses — Free DNA Health Analysis</title>
+  <link rel="manifest" href="manifest.json">
+
+  <!-- GOOGLE ADSENSE — Replace ca-pub-XXXXXXX with your real publisher ID after approval -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+  <!-- Google Analytics 4 — Replace G-XXXXXXX with your measurement ID -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
+  <!-- Cookie Consent CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.css" />
+
+  <style>
+    /* Loading screen styles — Winter Chill light theme */
+    .loading-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: #FAFCFF; display: flex; align-items: center;
+      justify-content: center; z-index: 9999; flex-direction: column;
+    }
+    .loading-overlay .spinner {
+      width: 50px; height: 50px; border: 3px solid #E2E8F0;
+      border-top: 3px solid #2B6CB0; border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    .loading-overlay p { color: #718096; margin-top: 20px; font-family: 'Inter', sans-serif; font-size: 14px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Ad container styles */
+    .ad-banner-top, .ad-banner-bottom, .ad-banner-inline {
+      width: 100%; max-width: 728px; margin: 0 auto;
+      min-height: 90px; background: #F0F4F8;
+      border: 1px dashed #E2E8F0; display: flex;
+      align-items: center; justify-content: center;
+      color: #A0AEC0; font-size: 12px; font-family: 'Inter', sans-serif;
+      border-radius: 8px;
+    }
+    .ad-banner-inline { min-height: 250px; max-width: 336px; }
+    @media (max-width: 768px) {
+      .ad-banner-top, .ad-banner-bottom { min-height: 50px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="loading-overlay" id="loading">
+    <div class="spinner"></div>
+    <p>Loading Raw DNA Health Analyses...</p>
+  </div>
+
+  <script src="flutter_bootstrap.js" async></script>
+
+  <!-- Cookie Consent -->
+  <script src="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.js"></script>
+  <script>
+    window.cookieconsent.initialise({
+      palette: { popup: { background: "#1A365D", text: "#E2E8F0" }, button: { background: "#2B6CB0", text: "#FFFFFF" } },
+      theme: "classic",
+      content: {
+        message: "This site uses cookies for ads and analytics.",
+        dismiss: "Accept",
+        link: "Privacy Policy",
+        href: "/privacy"
+      }
+    });
+  </script>
+
+  <!-- JS helper for showing ads from Flutter -->
+  <script>
+    function showAdBanner(divId, adSlot, adFormat) {
+      var adDiv = document.getElementById(divId);
+      if (!adDiv) return;
+      adDiv.innerHTML = '';
+      var ins = document.createElement('ins');
+      ins.className = 'adsbygoogle';
+      ins.style.display = 'block';
+      ins.setAttribute('data-ad-client', 'ca-pub-XXXXXXXXXXXXXXXX');
+      ins.setAttribute('data-ad-slot', adSlot);
+      ins.setAttribute('data-ad-format', adFormat || 'auto');
+      ins.setAttribute('data-full-width-responsive', 'true');
+      adDiv.appendChild(ins);
+      try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch(e) {}
+    }
+
+    function trackEvent(eventName, params) {
+      if (typeof gtag !== 'undefined') {
+        gtag('event', eventName, params || {});
+      }
+    }
+  </script>
+</body>
+</html>
