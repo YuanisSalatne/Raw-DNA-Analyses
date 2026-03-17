@@ -10,6 +10,7 @@ import '../widgets/file_upload_zone.dart';
 import '../widgets/disclaimer_banner.dart';
 import '../widgets/ad_banner_widget.dart';
 import '../widgets/dna_icons.dart';
+import '../widgets/support_banner.dart';
 
 class LandingScreen extends StatefulWidget {
   const LandingScreen({super.key});
@@ -93,6 +94,10 @@ class _LandingScreenState extends State<LandingScreen> {
 
                       // Ad after categories
                       const AdBannerWidget(placement: 'inline'),
+                      const SizedBox(height: 40),
+
+                      // Support banner
+                      const SupportBanner(),
                       const SizedBox(height: 40),
 
                       // Disclaimer

@@ -1,6 +1,8 @@
+import 'dart:convert';
+
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
-import 'package:printing/printing.dart';
+import 'package:universal_html/html.dart' as html;
 
 import '../models/dna_file_info.dart';
 import '../models/snp_result.dart';
@@ -49,7 +51,6 @@ class PdfExportService {
     final sorted = List<SnpResult>.from(results)
       ..sort((a, b) => b.magnitude.compareTo(a.magnitude));
 
-    // Single MultiPage — header, stat summary, then all result cards
     pdf.addPage(
       pw.MultiPage(
         pageFormat: PdfPageFormat.a4,
@@ -94,7 +95,6 @@ class PdfExportService {
           ],
         ),
         build: (context) => [
-          // ── Title (matches results screen header) ──
           pw.Text(
             'Your Health Report',
             style: pw.TextStyle(
@@ -109,12 +109,8 @@ class PdfExportService {
             style: const pw.TextStyle(fontSize: 11, color: _textSecondary),
           ),
           pw.SizedBox(height: 16),
-
-          // ── Stat cards row ──
           _buildStatRow(riskCounts, sorted.length),
           pw.SizedBox(height: 20),
-
-          // ── Disclaimer ──
           pw.Container(
             padding: const pw.EdgeInsets.all(10),
             decoration: pw.BoxDecoration(
@@ -134,21 +130,24 @@ class PdfExportService {
             ),
           ),
           pw.SizedBox(height: 16),
-
-          // ── All result cards ──
           ...sorted.map((r) => _buildResultCard(r)),
         ],
       ),
     );
 
+    // Generate bytes and trigger browser download directly
     final bytes = await pdf.save();
-    await Printing.sharePdf(
-      bytes: bytes,
-      filename: 'RawDNA_HealthReport_$dateStr.pdf',
-    );
+    final base64 = base64Encode(bytes);
+    final anchor = html.AnchorElement(
+      href: 'data:application/pdf;base64,$base64',
+    )
+      ..setAttribute('download', 'RawDNA_HealthReport_$dateStr.pdf')
+      ..style.display = 'none';
+    html.document.body?.append(anchor);
+    anchor.click();
+    anchor.remove();
   }
 
-  // ── Stat cards row matching website ──
   static pw.Widget _buildStatRow(Map<String, int> riskCounts, int total) {
     final elevated = riskCounts['elevated'] ?? 0;
     final moderate = riskCounts['moderate'] ?? 0;
@@ -201,7 +200,6 @@ class PdfExportService {
     );
   }
 
-  // ── Result card — mirrors the website ResultCard widget ──
   static pw.Widget _buildResultCard(SnpResult result) {
     final risk = _riskColor(result.riskLevel);
 
@@ -216,7 +214,6 @@ class PdfExportService {
       child: pw.Column(
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
-          // Row 1: color bar + trait + risk badge
           pw.Row(
             children: [
               pw.Container(
@@ -257,8 +254,6 @@ class PdfExportService {
             ],
           ),
           pw.SizedBox(height: 6),
-
-          // Row 2: rsid, genotype box, gene, magnitude dots
           pw.Padding(
             padding: const pw.EdgeInsets.only(left: 13),
             child: pw.Row(
@@ -312,8 +307,6 @@ class PdfExportService {
             ),
           ),
           pw.SizedBox(height: 6),
-
-          // Row 3: summary text
           pw.Padding(
             padding: const pw.EdgeInsets.only(left: 13),
             child: pw.Text(
@@ -326,8 +319,6 @@ class PdfExportService {
             ),
           ),
           pw.SizedBox(height: 4),
-
-          // Row 4: category label (right-aligned)
           pw.Align(
             alignment: pw.Alignment.centerRight,
             child: pw.Text(

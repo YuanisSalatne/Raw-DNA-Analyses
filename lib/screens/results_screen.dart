@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../config/theme.dart';
 import '../providers/analysis_provider.dart';
@@ -14,6 +15,7 @@ import '../widgets/category_filter_bar.dart';
 import '../widgets/risk_filter_bar.dart';
 import '../widgets/health_summary_chart.dart';
 import '../services/pdf_export_service.dart';
+import '../widgets/support_banner.dart';
 
 class ResultsScreen extends StatelessWidget {
   const ResultsScreen({super.key});
@@ -24,23 +26,30 @@ class ResultsScreen extends StatelessWidget {
       builder: (context, provider, _) {
         return Scaffold(
           backgroundColor: AppTheme.background,
-          floatingActionButton: FloatingActionButton.extended(
-            heroTag: 'pdf',
-            onPressed: () {
-              if (provider.fileInfo != null) {
-                PdfExportService.exportReport(
-                  fileInfo: provider.fileInfo!,
-                  results: provider.results,
-                  riskCounts: provider.riskCounts,
-                );
-              }
-            },
-            backgroundColor: AppTheme.primaryBlue,
-            foregroundColor: Colors.white,
-            elevation: 2,
-            icon: const Icon(Icons.picture_as_pdf_rounded),
-            label: Text('Export PDF',
-                style: GoogleFonts.inter(fontWeight: FontWeight.w600)),
+          floatingActionButton: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const PatreonFloatingButton(),
+              const SizedBox(height: 12),
+              FloatingActionButton.extended(
+                heroTag: 'pdf',
+                onPressed: () {
+                  if (provider.fileInfo != null) {
+                    PdfExportService.exportReport(
+                      fileInfo: provider.fileInfo!,
+                      results: provider.results,
+                      riskCounts: provider.riskCounts,
+                    );
+                  }
+                },
+                backgroundColor: AppTheme.primaryBlue,
+                foregroundColor: Colors.white,
+                elevation: 2,
+                icon: const Icon(Icons.picture_as_pdf_rounded),
+                label: Text('Export PDF',
+                    style: GoogleFonts.inter(fontWeight: FontWeight.w600)),
+              ),
+            ],
           ),
           body: LayoutBuilder(
             builder: (context, constraints) {
@@ -215,12 +224,14 @@ class ResultsScreen extends StatelessWidget {
                       ),
                     ),
 
-                  // Bottom Ad & Disclaimer
+                  // Support banner, Bottom Ad & Disclaimer
                   SliverToBoxAdapter(
                     child: _padded(
                       horizontalPadding,
                       const Column(
                         children: [
+                          SizedBox(height: 24),
+                          SupportBanner(),
                           SizedBox(height: 16),
                           AdBannerWidget(placement: 'bottom'),
                           DisclaimerBanner(),
@@ -254,90 +265,127 @@ class ResultsScreen extends StatelessWidget {
       BuildContext context, AnalysisProvider provider, bool isWide) {
     return Padding(
       padding: const EdgeInsets.only(top: 28, bottom: 20),
-      child: Row(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Your Health Report',
-                  style: GoogleFonts.inter(
-                    fontSize: isWide ? 32 : 24,
-                    fontWeight: FontWeight.w800,
-                    color: AppTheme.primaryNavy,
-                  ),
-                ).animate().fadeIn(duration: 500.ms),
-                const SizedBox(height: 6),
-                Text(
-                  '${provider.fileInfo?.fileName ?? "DNA File"} \u2022 ${provider.results.length} markers analyzed',
+          // Top row: Patreon link left, buttons right
+          Row(
+            children: [
+              _buildPatreonLink(),
+              const Spacer(),
+              ElevatedButton.icon(
+                onPressed: () {
+                  if (provider.fileInfo != null) {
+                    PdfExportService.exportReport(
+                      fileInfo: provider.fileInfo!,
+                      results: provider.results,
+                      riskCounts: provider.riskCounts,
+                    );
+                  }
+                },
+                icon: const Icon(Icons.picture_as_pdf_rounded, size: 18),
+                label: Text(
+                  'PDF',
                   style: GoogleFonts.inter(
                     fontSize: 14,
-                    color: AppTheme.textSecondary,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
-              ],
-            ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppTheme.primaryBlue,
+                  foregroundColor: Colors.white,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  elevation: 0,
+                ),
+              ),
+              const SizedBox(width: 8),
+              ElevatedButton.icon(
+                onPressed: () {
+                  provider.reset();
+                  Navigator.of(context)
+                      .pushNamedAndRemoveUntil('/', (route) => false);
+                },
+                icon: const Icon(Icons.refresh_rounded, size: 18),
+                label: Text(
+                  'New Analysis',
+                  style: GoogleFonts.inter(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppTheme.cardBackground,
+                  foregroundColor: AppTheme.primaryNavy,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                    side: const BorderSide(color: AppTheme.borderColor),
+                  ),
+                  elevation: 0,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(width: 12),
-          ElevatedButton.icon(
-            onPressed: () {
-              if (provider.fileInfo != null) {
-                PdfExportService.exportReport(
-                  fileInfo: provider.fileInfo!,
-                  results: provider.results,
-                  riskCounts: provider.riskCounts,
-                );
-              }
-            },
-            icon: const Icon(Icons.picture_as_pdf_rounded, size: 18),
-            label: Text(
-              'PDF',
-              style: GoogleFonts.inter(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-              ),
+          const SizedBox(height: 16),
+          // Title
+          Text(
+            'Your Health Report',
+            style: GoogleFonts.inter(
+              fontSize: isWide ? 32 : 24,
+              fontWeight: FontWeight.w800,
+              color: AppTheme.primaryNavy,
             ),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppTheme.primaryBlue,
-              foregroundColor: Colors.white,
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-              ),
-              elevation: 0,
-            ),
-          ),
-          const SizedBox(width: 8),
-          ElevatedButton.icon(
-            onPressed: () {
-              provider.reset();
-              Navigator.of(context)
-                  .pushNamedAndRemoveUntil('/', (route) => false);
-            },
-            icon: const Icon(Icons.refresh_rounded, size: 18),
-            label: Text(
-              'New Analysis',
-              style: GoogleFonts.inter(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppTheme.cardBackground,
-              foregroundColor: AppTheme.primaryNavy,
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-                side: const BorderSide(color: AppTheme.borderColor),
-              ),
-              elevation: 0,
+          ).animate().fadeIn(duration: 500.ms),
+          const SizedBox(height: 6),
+          Text(
+            '${provider.fileInfo?.fileName ?? "DNA File"} \u2022 ${provider.results.length} markers analyzed',
+            style: GoogleFonts.inter(
+              fontSize: 14,
+              color: AppTheme.textSecondary,
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildPatreonLink() {
+    return InkWell(
+      onTap: () async {
+        final uri = Uri.parse(SupportBanner.patreonUrl);
+        if (await canLaunchUrl(uri)) {
+          await launchUrl(uri, mode: LaunchMode.externalApplication);
+        }
+      },
+      borderRadius: BorderRadius.circular(8),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: const Color(0xFFFF424D).withAlpha(12),
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: const Color(0xFFFF424D).withAlpha(40)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.favorite_rounded,
+                size: 16, color: Color(0xFFFF424D)),
+            const SizedBox(width: 6),
+            Text(
+              'Support on Patreon',
+              style: GoogleFonts.inter(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: const Color(0xFFFF424D),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
