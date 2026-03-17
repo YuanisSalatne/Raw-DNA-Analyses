@@ -78,6 +78,10 @@ class _LandingScreenState extends State<LandingScreen> {
 
                       // Trust Badges
                       _buildTrustBadges(isWide),
+                      const SizedBox(height: 24),
+
+                      // Support banner (Patreon)
+                      const SupportBanner(),
                       const SizedBox(height: 80),
 
                       // How It Works
@@ -94,10 +98,6 @@ class _LandingScreenState extends State<LandingScreen> {
 
                       // Ad after categories
                       const AdBannerWidget(placement: 'inline'),
-                      const SizedBox(height: 40),
-
-                      // Support banner
-                      const SupportBanner(),
                       const SizedBox(height: 40),
 
                       // Disclaimer
