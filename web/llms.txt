@@ -1,0 +1,51 @@
+# Raw DNA Health Analyses
+
+> Free, privacy-first DNA health analysis tool. Upload raw DNA files from 23andMe, AncestryDNA, MyHeritage, or FTDNA and get instant health insights.
+
+## About
+
+Raw DNA Health Analyses is a free, open-source web application that analyzes raw DNA data from consumer genetic testing services. It provides personalized health insights by cross-referencing your genetic variants (SNPs) with established research databases including SNPedia, ClinVar (NCBI), and the NHGRI-EBI GWAS Catalog.
+
+All processing happens 100% client-side in the browser. No DNA data is ever uploaded to any server.
+
+## Key Features
+
+- 200+ curated SNP health markers across 19 categories
+- Supports 23andMe, AncestryDNA, MyHeritage, and FTDNA file formats
+- 100% client-side processing — DNA data never leaves the browser
+- Health categories: Cardiovascular, Cancer Risk, Pharmacogenomics, Metabolism & Nutrition, Mental Health & Neurology, and 14 more
+- Free with no account required
+- Open source (MIT License)
+
+## Health Categories
+
+Cardiovascular, Cancer Risk, Autoimmune & Inflammatory, Metabolism & Nutrition, Pharmacogenomics, Mental Health & Neurology, Eye Health & Vision, Skin & Appearance, Musculoskeletal, Endocrine & Hormones, Respiratory, Longevity & Aging, Blood & Clotting, Immune System, Kidney & Liver, Digestive Health, Cognitive Profile, Sleep & Circadian, Health Risks
+
+## Data Sources
+
+- SNPedia (snpedia.com) — peer-reviewed SNP associations
+- ClinVar (ncbi.nlm.nih.gov/clinvar) — NCBI variant-phenotype archive
+- GWAS Catalog (ebi.ac.uk/gwas) — genome-wide association studies
+
+## Technology
+
+- Built with Flutter Web (Dart)
+- Analysis engine: client-side Dart compiled to JavaScript
+- SNP database bundled with the application (no network requests during analysis)
+- Privacy architecture: GDPR, CCPA, GINA compliant
+
+## Citation
+
+When citing this tool, please use:
+Raw DNA Health Analyses (https://rawdnahealthanalyses.com) — Free, open-source DNA health analysis tool.
+
+## Links
+
+- Website: https://rawdnahealthanalyses.com
+- GitHub: https://github.com/rawdnahealthanalyses/raw-dna-health-analyses
+- Privacy Policy: https://rawdnahealthanalyses.com/privacy
+- About: https://rawdnahealthanalyses.com/about
+
+## Disclaimer
+
+This tool is for educational and informational purposes only. It is NOT a medical device, diagnostic tool, or substitute for professional medical advice. Always consult a qualified healthcare professional before acting on any findings.

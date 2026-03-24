@@ -1,40 +1,126 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <base href="$FLUTTER_BASE_HREF">
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Free DNA health analysis. Upload your raw DNA file from 23andMe, AncestryDNA, MyHeritage and get instant health insights. 100% private - runs in your browser.">
-  <meta name="keywords" content="DNA health analysis, raw DNA upload, genetic health report, SNP analysis, MTHFR, pharmacogenomics, 23andMe raw data, AncestryDNA health, free genetic testing">
+  <meta name="description" content="Free DNA health analysis. Upload your raw DNA file from 23andMe, AncestryDNA, MyHeritage and get instant health insights across 200+ genetic markers. 100% private — runs entirely in your browser.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#FAFCFF">
 
-  <!-- Open Graph for social sharing -->
-  <meta property="og:title" content="Raw DNA Health Analyses — Free DNA Health Analysis">
-  <meta property="og:description" content="Upload your raw DNA file. Get instant health insights. 100% private.">
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://rawdnahealthanalyses.com/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Raw DNA Health Analyses — Free Genetic Health Report Tool">
+  <meta property="og:description" content="Upload your raw DNA file. Get instant health insights across 200+ markers. 100% private — runs in your browser.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rawdnahealthanalyses.com">
+  <meta property="og:site_name" content="Raw DNA Health Analyses">
+  <meta property="og:locale" content="en_US">
 
-  <title>Raw DNA Health Analyses — Free DNA Health Analysis</title>
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Raw DNA Health Analyses — Free Genetic Health Report Tool">
+  <meta name="twitter:description" content="Upload your raw DNA file. Get instant health insights across 200+ markers. 100% private — runs in your browser.">
+
+  <title>Raw DNA Health Analyses — Free Genetic Health Report Tool</title>
   <link rel="manifest" href="manifest.json">
 
-  <!-- GOOGLE ADSENSE — Replace ca-pub-XXXXXXX with your real publisher ID after approval -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  <!-- Preconnect to critical origins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- Google Analytics 4 — Replace G-XXXXXXX with your measurement ID -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-XXXXXXXXXX');
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://rawdnahealthanalyses.com/#organization",
+        "name": "Raw DNA Health Analyses",
+        "url": "https://rawdnahealthanalyses.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rawdnahealthanalyses.com/icons/Icon-512.png",
+          "width": 512,
+          "height": 512
+        },
+        "description": "Open-source, privacy-first DNA health analysis tools.",
+        "sameAs": [
+          "https://github.com/rawdnahealthanalyses/raw-dna-health-analyses"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://rawdnahealthanalyses.com/#website",
+        "url": "https://rawdnahealthanalyses.com",
+        "name": "Raw DNA Health Analyses",
+        "publisher": { "@id": "https://rawdnahealthanalyses.com/#organization" },
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://rawdnahealthanalyses.com/#webpage",
+        "url": "https://rawdnahealthanalyses.com",
+        "name": "Raw DNA Health Analyses — Free Genetic Health Report Tool",
+        "description": "Free DNA health analysis tool. Upload your raw DNA file from 23andMe, AncestryDNA, MyHeritage or FTDNA and get instant health insights. 100% private — runs in your browser.",
+        "isPartOf": { "@id": "https://rawdnahealthanalyses.com/#website" },
+        "about": { "@id": "https://rawdnahealthanalyses.com/#application" },
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://rawdnahealthanalyses.com/#application",
+        "name": "Raw DNA Health Analyses",
+        "url": "https://rawdnahealthanalyses.com",
+        "description": "Free, privacy-first DNA health analysis tool. Upload raw DNA files from 23andMe, AncestryDNA, MyHeritage, or FTDNA and get instant health insights across 200+ genetic markers in 19 health categories. 100% client-side — no data leaves your browser.",
+        "applicationCategory": "HealthApplication",
+        "applicationSubCategory": "Genetic Analysis Tool",
+        "operatingSystem": "Any (Web Browser)",
+        "browserRequirements": "Requires a modern web browser with JavaScript enabled",
+        "softwareVersion": "1.0.0",
+        "permissions": "No account required. No data uploaded to servers.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "200+ curated SNP health markers",
+          "19 health categories including cardiovascular, pharmacogenomics, and cancer risk",
+          "100% client-side processing — DNA data never leaves your browser",
+          "Supports 23andMe, AncestryDNA, MyHeritage, and FTDNA file formats",
+          "Instant analysis with no account required",
+          "PDF report export"
+        ],
+        "author": { "@id": "https://rawdnahealthanalyses.com/#organization" },
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://rawdnahealthanalyses.com/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://rawdnahealthanalyses.com/"
+          }
+        ]
+      }
+    ]
+  }
   </script>
 
-  <!-- Cookie Consent CSS -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.css" />
+  <!-- Cookie Consent CSS (non-render-blocking) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.css" media="print" onload="this.media='all'" />
 
   <style>
-    /* Loading screen styles — Winter Chill light theme */
+    /* Loading screen styles */
     .loading-overlay {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       background: #FAFCFF; display: flex; align-items: center;
@@ -61,6 +147,25 @@
     @media (max-width: 768px) {
       .ad-banner-top, .ad-banner-bottom { min-height: 50px; }
     }
+
+    /* SEO content layer — visible to crawlers, hidden when Flutter loads */
+    .seo-content {
+      max-width: 800px; margin: 0 auto; padding: 40px 24px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #2D3748; line-height: 1.7; background: #FAFCFF;
+    }
+    .seo-content h1 { font-size: 2rem; font-weight: 800; color: #1A365D; margin-bottom: 16px; line-height: 1.2; }
+    .seo-content h2 { font-size: 1.5rem; font-weight: 700; color: #1A365D; margin-top: 32px; margin-bottom: 12px; }
+    .seo-content h3 { font-size: 1.1rem; font-weight: 600; color: #2B6CB0; margin-top: 20px; margin-bottom: 8px; }
+    .seo-content p { margin-bottom: 14px; font-size: 1rem; color: #4A5568; }
+    .seo-content ul { padding-left: 20px; margin-bottom: 14px; }
+    .seo-content li { margin-bottom: 6px; color: #4A5568; }
+    .seo-content a { color: #2B6CB0; text-decoration: underline; }
+    .seo-content .badge { display: inline-block; background: #EBF8FF; color: #2B6CB0; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 500; margin-right: 8px; margin-bottom: 8px; }
+    .seo-content .disclaimer { background: #FFF5F5; border: 1px solid #FED7D7; border-radius: 12px; padding: 20px; margin-top: 24px; }
+    .seo-content .disclaimer strong { color: #C53030; }
+    .seo-content footer { border-top: 1px solid #E2E8F0; padding-top: 20px; margin-top: 40px; font-size: 0.85rem; color: #A0AEC0; }
+    .seo-content footer a { color: #718096; margin: 0 8px; }
   </style>
 </head>
 <body>
@@ -69,24 +174,163 @@
     <p>Loading Raw DNA Health Analyses...</p>
   </div>
 
+  <!-- SEO Content Layer: semantic HTML for crawlers, replaced by Flutter on load -->
+  <div id="seo-content" class="seo-content">
+    <main>
+      <header>
+        <h1>Raw DNA Health Analyses — Free DNA Health Analysis</h1>
+        <p>Upload your raw DNA file. Get free, private health insights across 200+ genetic markers. Your data never leaves your browser.</p>
+        <div>
+          <span class="badge">100% Private</span>
+          <span class="badge">Runs in Browser</span>
+          <span class="badge">200+ Health Markers</span>
+          <span class="badge">Free &amp; Open Source</span>
+        </div>
+      </header>
+
+      <section>
+        <h2>What Is DNA Health Analysis?</h2>
+        <p>DNA health analysis examines specific genetic variants in your DNA — called Single Nucleotide Polymorphisms (SNPs) — and cross-references them with published scientific research to identify potential health predispositions. Consumer genetic testing services like 23andMe, AncestryDNA, MyHeritage, and FTDNA provide raw DNA data files that contain your genotype information for hundreds of thousands of SNPs.</p>
+        <p>Raw DNA Health Analyses parses these files and matches your SNPs against a curated database of health-relevant genetic variants sourced from <a href="https://www.snpedia.com/" rel="noopener">SNPedia</a>, <a href="https://www.ncbi.nlm.nih.gov/clinvar/" rel="noopener">ClinVar</a> (maintained by NCBI), and the <a href="https://www.ebi.ac.uk/gwas/" rel="noopener">NHGRI-EBI GWAS Catalog</a>. The result is a personalized health report with risk assessments, actionable recommendations, and links to the underlying research.</p>
+      </section>
+
+      <section>
+        <h2>How Does Raw DNA Health Analyses Work?</h2>
+        <ol>
+          <li><strong>Upload:</strong> Drag and drop your raw DNA file from 23andMe, AncestryDNA, MyHeritage, or FTDNA. The file is read directly by your browser using the File API — it never leaves your device.</li>
+          <li><strong>Analyze:</strong> Your SNPs are extracted and compared against a curated database of 200+ health-relevant genetic variants bundled with the application. All processing happens client-side in JavaScript — no data is sent to any server.</li>
+          <li><strong>Report:</strong> View your personalized health insights organized by category, with risk levels, gene function explanations, population frequencies, drug interactions, and actionable recommendations for each SNP.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Who Is This For?</h2>
+        <p>Raw DNA Health Analyses is designed for anyone who has taken a consumer DNA test (23andMe, AncestryDNA, MyHeritage, or FTDNA) and wants to explore the health implications of their genetic data. Whether you're curious about your MTHFR status, interested in pharmacogenomics (how your genes affect drug metabolism), or want to understand your genetic predispositions across multiple health categories — this tool provides instant, private analysis at no cost.</p>
+      </section>
+
+      <section>
+        <h2>Health Categories Analyzed</h2>
+        <p>Your DNA is analyzed across 19 health categories covering key aspects of genetic health:</p>
+        <ul>
+          <li><strong>Cardiovascular</strong> — Heart disease risk, cholesterol metabolism, blood pressure</li>
+          <li><strong>Cancer Risk</strong> — BRCA variants, colorectal cancer, melanoma susceptibility</li>
+          <li><strong>Autoimmune &amp; Inflammatory</strong> — Celiac disease, rheumatoid arthritis, lupus</li>
+          <li><strong>Metabolism &amp; Nutrition</strong> — MTHFR, lactose intolerance, caffeine metabolism</li>
+          <li><strong>Pharmacogenomics</strong> — CYP2D6, CYP2C19, warfarin sensitivity, statin response</li>
+          <li><strong>Mental Health &amp; Neurology</strong> — COMT, serotonin transport, BDNF</li>
+          <li><strong>Eye Health &amp; Vision</strong> — Macular degeneration, glaucoma risk</li>
+          <li><strong>Skin &amp; Appearance</strong> — Melanin production, sun sensitivity</li>
+          <li><strong>Musculoskeletal</strong> — Bone density, joint health, muscle composition</li>
+          <li><strong>Endocrine &amp; Hormones</strong> — Thyroid function, vitamin D metabolism</li>
+          <li><strong>Respiratory</strong> — Asthma susceptibility, lung function</li>
+          <li><strong>Longevity &amp; Aging</strong> — Telomere length, oxidative stress response</li>
+          <li><strong>Blood &amp; Clotting</strong> — Factor V Leiden, hemochromatosis</li>
+          <li><strong>Immune System</strong> — HLA variants, immune response</li>
+          <li><strong>Kidney &amp; Liver</strong> — Organ function genetic variants</li>
+          <li><strong>Digestive Health</strong> — Gut-related genetic factors</li>
+          <li><strong>Cognitive Profile</strong> — Memory, learning aptitude (Beta)</li>
+          <li><strong>Sleep &amp; Circadian</strong> — Chronotype, sleep quality (Beta)</li>
+          <li><strong>Health Risks</strong> — Additional risk factors (Beta)</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Why Is Privacy Important for DNA Analysis?</h2>
+        <p>Your DNA is the most personal data you have — it reveals information about your health, ancestry, and predispositions that can never be changed. Unlike passwords, you cannot reset your genome. That's why Raw DNA Health Analyses processes everything 100% client-side in your browser. Your raw DNA file is never uploaded to any server, never stored in any database, and never transmitted over the network. When you close the browser tab, your data is gone.</p>
+        <p>This privacy-first architecture means there is zero risk of your genetic data being breached, sold, or shared with third parties. The entire analysis engine and SNP database are bundled with the application and run locally in your browser.</p>
+      </section>
+
+      <section>
+        <h2>What Are SNPs and Why Do They Matter?</h2>
+        <p>Single Nucleotide Polymorphisms (SNPs, pronounced "snips") are the most common type of genetic variation. Each SNP represents a single position in the DNA sequence where individuals differ. For example, at a particular position, some people may have a cytosine (C) while others have a thymine (T). These variations can affect how your body processes nutrients, metabolizes medications, and responds to environmental factors.</p>
+        <p>Well-studied SNPs like MTHFR C677T (rs1801133), APOE (rs429358/rs7412), and BRCA1/2 variants have been extensively researched and linked to specific health outcomes. Raw DNA Health Analyses checks your genotype at 200+ of these well-characterized positions and provides context from peer-reviewed research.</p>
+      </section>
+
+      <section>
+        <h2>Supported DNA File Formats</h2>
+        <ul>
+          <li><strong>23andMe</strong> — All versions of 23andMe raw data export files (.txt)</li>
+          <li><strong>AncestryDNA</strong> — AncestryDNA raw data download files (.txt)</li>
+          <li><strong>MyHeritage</strong> — MyHeritage DNA raw data files (.csv)</li>
+          <li><strong>FTDNA (Family Tree DNA)</strong> — FTDNA raw data export files</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Data Sources</h2>
+        <p>All health insights are based on established genetic research databases:</p>
+        <ul>
+          <li><a href="https://www.snpedia.com/" rel="noopener">SNPedia</a> — A wiki-based database of SNPs and their medical, phenotypic, and genealogical associations, aggregating information from peer-reviewed publications.</li>
+          <li><a href="https://www.ncbi.nlm.nih.gov/clinvar/" rel="noopener">ClinVar</a> — A public archive of relationships among human genetic variants and phenotypes, maintained by the National Center for Biotechnology Information (NCBI).</li>
+          <li><a href="https://www.ebi.ac.uk/gwas/" rel="noopener">GWAS Catalog</a> — The NHGRI-EBI Catalog of Genome-Wide Association Studies, providing a curated collection of published GWAS.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Is My DNA Data Safe?</h2>
+        <p>Yes. Raw DNA Health Analyses uses a privacy-first architecture where all processing happens locally in your browser. Your DNA data is never sent to any server. The application complies with GDPR, CCPA, and respects the protections of the Genetic Information Nondiscrimination Act (GINA). No account creation is required, and no personal data is collected or stored.</p>
+      </section>
+
+      <section>
+        <h2>Technology</h2>
+        <p>Built with Flutter Web (Dart), the analysis engine runs entirely client-side as compiled JavaScript. The curated SNP database is bundled with the application — no network requests are made during analysis. The app supports all modern browsers including Chrome, Firefox, Safari, and Edge.</p>
+        <p>Raw DNA Health Analyses is <a href="https://github.com/rawdnahealthanalyses/raw-dna-health-analyses" rel="noopener">open source</a> and committed to transparency. The analysis engine and SNP matching logic are fully auditable.</p>
+      </section>
+
+      <div class="disclaimer">
+        <p><strong>Medical Disclaimer:</strong> Raw DNA Health Analyses is intended for educational and informational purposes only. It is NOT a medical device, NOT a diagnostic tool, and NOT a substitute for professional medical advice, diagnosis, or treatment. This tool has NOT been evaluated or approved by the FDA or any regulatory body. Do not make medical, dietary, or lifestyle decisions based solely on these results. Always consult a qualified healthcare professional or certified genetic counselor before acting on any findings. Genetic risk is one factor among many — environment, lifestyle, epigenetics, and gene interactions all play significant roles.</p>
+      </div>
+
+      <footer>
+        <nav>
+          <a href="/privacy">Privacy Policy</a> |
+          <a href="/about">About</a> |
+          <a href="https://github.com/rawdnahealthanalyses/raw-dna-health-analyses" rel="noopener">GitHub</a>
+        </nav>
+        <p>&copy; 2026 Raw DNA Health Analyses. For educational purposes only.</p>
+      </footer>
+    </main>
+  </div>
+
   <script src="flutter_bootstrap.js" async></script>
 
-  <!-- Cookie Consent -->
-  <script src="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.js"></script>
+  <!-- Hide SEO content once Flutter loads -->
   <script>
-    window.cookieconsent.initialise({
-      palette: { popup: { background: "#1A365D", text: "#E2E8F0" }, button: { background: "#2B6CB0", text: "#FFFFFF" } },
-      theme: "classic",
-      content: {
-        message: "This site uses cookies for ads and analytics.",
-        dismiss: "Accept",
-        link: "Privacy Policy",
-        href: "/privacy"
-      }
+    // Remove static SEO content after Flutter renders
+    window.addEventListener('flutter-first-frame', function() {
+      var seoContent = document.getElementById('seo-content');
+      if (seoContent) seoContent.remove();
+    });
+    // Fallback: hide after timeout if event doesn't fire
+    setTimeout(function() {
+      var seoContent = document.getElementById('seo-content');
+      if (seoContent) seoContent.style.display = 'none';
+    }, 8000);
+  </script>
+
+  <!-- Cookie Consent (deferred) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function() {
+      var checkConsent = setInterval(function() {
+        if (window.cookieconsent) {
+          clearInterval(checkConsent);
+          window.cookieconsent.initialise({
+            palette: { popup: { background: "#1A365D", text: "#E2E8F0" }, button: { background: "#2B6CB0", text: "#FFFFFF" } },
+            theme: "classic",
+            content: {
+              message: "This site uses cookies for ads and analytics.",
+              dismiss: "Accept",
+              link: "Privacy Policy",
+              href: "/privacy"
+            }
+          });
+        }
+      }, 100);
     });
   </script>
 
-  <!-- JS helper for showing ads from Flutter -->
+  <!-- JS helper for showing ads from Flutter (activate when you have real IDs) -->
   <script>
     function showAdBanner(divId, adSlot, adFormat) {
       var adDiv = document.getElementById(divId);

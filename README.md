@@ -37,29 +37,4 @@ A production-grade Flutter web app that analyzes raw DNA files (23andMe, Ancestr
 - file_picker (file upload)
 - Google Fonts (Inter + JetBrains Mono)
 
-## Getting Started
 
-```bash
-flutter pub get
-flutter run -d chrome
-```
-
-## Production Build
-
-```bash
-flutter build web --release --web-renderer canvaskit
-```
-
-Deploy the `build/web/` directory to Vercel, Netlify, or any static host.
-
-## Monetization Setup
-
-1. Apply for Google AdSense at adsense.google.com
-2. Replace `ca-pub-XXXXXXXXXXXXXXXX` in `web/index.html` and `lib/config/ad_config.dart`
-3. Set up Google Analytics at analytics.google.com
-4. Replace `G-XXXXXXXXXX` in `web/index.html`
-5. Update affiliate URLs in `lib/config/ad_config.dart`
-
-## License
-
-MIT
