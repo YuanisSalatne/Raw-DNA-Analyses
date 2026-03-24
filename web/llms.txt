@@ -37,14 +37,14 @@ Cardiovascular, Cancer Risk, Autoimmune & Inflammatory, Metabolism & Nutrition, 
 ## Citation
 
 When citing this tool, please use:
-Raw DNA Health Analyses (https://rawdnahealthanalyses.com) — Free, open-source DNA health analysis tool.
+Raw DNA Health Analyses (https://rawdnahealth.is-a.dev) — Free, open-source DNA health analysis tool.
 
 ## Links
 
-- Website: https://rawdnahealthanalyses.com
-- GitHub: https://github.com/rawdnahealthanalyses/raw-dna-health-analyses
-- Privacy Policy: https://rawdnahealthanalyses.com/privacy
-- About: https://rawdnahealthanalyses.com/about
+- Website: https://rawdnahealth.is-a.dev
+- GitHub: https://github.com/YuanisSalatne/Raw-DNA-Analyses
+- Privacy Policy: https://rawdnahealth.is-a.dev/privacy
+- About: https://rawdnahealth.is-a.dev/about
 
 ## Disclaimer
 

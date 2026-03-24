@@ -22,4 +22,4 @@ Disallow: /loading
 Disallow: /results
 Disallow: /snp-detail
 
-Sitemap: https://rawdnahealthanalyses.com/sitemap.xml
+Sitemap: https://rawdnahealth.is-a.dev/sitemap.xml

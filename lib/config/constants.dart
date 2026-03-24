@@ -4,10 +4,10 @@ class AppConstants {
   static const String appName = 'Raw DNA Health Analyses';
   static const String appTagline =
       'Upload your raw DNA file. Get free, private health insights.';
-  static const String appUrl = 'https://rawdnahealthanalyses.com';
-  static const String contactEmail = 'support@rawdnahealthanalyses.com';
+  static const String appUrl = 'https://rawdnahealth.is-a.dev';
+  static const String contactEmail = 'ysalatne@gmail.com';
   static const String githubUrl =
-      'https://github.com/rawdnahealthanalyses/raw-dna-health-analyses';
+      'https://github.com/YuanisSalatne/Raw-DNA-Analyses';
   static const String snpediaBaseUrl = 'https://www.snpedia.com/index.php/';
 
   static const List<String> supportedFormats = [

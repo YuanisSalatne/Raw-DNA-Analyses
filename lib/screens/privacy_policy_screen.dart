@@ -179,7 +179,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                       _buildSection(
                         'Contact Us',
                         'If you have questions about this Privacy Policy, please contact us at:\n\n'
-                            'privacy@rawdnahealthanalyses.com\n\n'
+                            'ysalatne@gmail.com\n\n'
                             'We aim to respond to all data-related requests within 30 days.',
                       ),
 
